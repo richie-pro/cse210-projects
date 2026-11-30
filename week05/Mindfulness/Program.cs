@@ -4,7 +4,8 @@ class Program
 {
     static void Main(string[] args)
     {
-        // The added grounding activity extends the core set with a guided five-senses exercise.
+        // The grounding activity is an additional mindfulness option that guides the user through
+        // a five-senses exercise, following the same start, duration, spinner, and ending behavior as the other activities.
         while (true)
         {
             Console.WriteLine("\nMindfulness Activities");
