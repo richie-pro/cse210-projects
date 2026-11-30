@@ -4,18 +4,19 @@ class Program
 {
     static void Main(string[] args)
     {
-        // The activities share validated duration input and reusable spinner/countdown helpers.
+        // The added grounding activity extends the core set with a guided five-senses exercise.
         while (true)
         {
             Console.WriteLine("\nMindfulness Activities");
             Console.WriteLine("  1. Breathing Activity");
             Console.WriteLine("  2. Listing Activity");
             Console.WriteLine("  3. Reflecting Activity");
-            Console.WriteLine("  4. Quit");
+            Console.WriteLine("  4. Grounding Activity");
+            Console.WriteLine("  5. Quit");
             Console.Write("Select an option: ");
 
             string choice = Console.ReadLine();
-            if (choice == null || choice == "4")
+            if (choice == null || choice == "5")
             {
                 break;
             }
@@ -31,6 +32,9 @@ class Program
                     break;
                 case "3":
                     activity = new ReflectingActivity();
+                    break;
+                case "4":
+                    activity = new GroundingActivity();
                     break;
                 default:
                     Console.WriteLine("Please select a valid option.");
