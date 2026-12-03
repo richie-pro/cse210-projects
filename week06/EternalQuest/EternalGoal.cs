@@ -1,3 +1,5 @@
+using System.Globalization;
+
 class EternalGoal : Goal
 {
     public EternalGoal(string name, string description, int points)
@@ -18,14 +20,8 @@ class EternalGoal : Goal
         return $"[ ] {Name} ({Description})";
     }
 
-    internal override GoalSaveData ToSaveData()
+    public override string GetStringRepresentation()
     {
-        return new GoalSaveData
-        {
-            Type = "Eternal",
-            Name = Name,
-            Description = Description,
-            Points = Points
-        };
+        return $"{nameof(EternalGoal)}|{EscapeField(Name)}|{EscapeField(Description)}|{Points.ToString(CultureInfo.InvariantCulture)}";
     }
 }

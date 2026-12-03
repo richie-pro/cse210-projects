@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 class ChecklistGoal : Goal
 {
@@ -74,17 +75,8 @@ class ChecklistGoal : Goal
         return $"{status} {Name} ({Description}) -- Completed {_completedCount}/{_targetCount} times";
     }
 
-    internal override GoalSaveData ToSaveData()
+    public override string GetStringRepresentation()
     {
-        return new GoalSaveData
-        {
-            Type = "Checklist",
-            Name = Name,
-            Description = Description,
-            Points = Points,
-            CompletedCount = _completedCount,
-            TargetCount = _targetCount,
-            BonusPoints = _bonusPoints
-        };
+        return $"{nameof(ChecklistGoal)}|{EscapeField(Name)}|{EscapeField(Description)}|{Points.ToString(CultureInfo.InvariantCulture)}|{_bonusPoints.ToString(CultureInfo.InvariantCulture)}|{_targetCount.ToString(CultureInfo.InvariantCulture)}|{_completedCount.ToString(CultureInfo.InvariantCulture)}";
     }
 }

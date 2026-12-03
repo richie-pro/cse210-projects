@@ -1,13 +1,12 @@
 using System;
 using System.IO;
-using System.Text.Json;
 
 // Extra gamification: the menu displays a rank based on the user's score.
 // Ranks advance at 500, 1,500, 3,000, and 5,000 points to celebrate progress
 // without changing how goals award points.
 class Program
 {
-    private const string DefaultSavePath = "goals.json";
+    private const string DefaultSavePath = "goals.txt";
 
     static void Main(string[] args)
     {
@@ -182,13 +181,13 @@ class Program
         {
             Console.WriteLine($"Could not load your goals: {exception.Message}");
         }
-        catch (JsonException exception)
-        {
-            Console.WriteLine($"The save file is not valid JSON: {exception.Message}");
-        }
         catch (InvalidDataException exception)
         {
             Console.WriteLine($"The save file contains invalid goal data: {exception.Message}");
+        }
+        catch (FormatException exception)
+        {
+            Console.WriteLine($"The save file contains a value in an invalid format: {exception.Message}");
         }
     }
 

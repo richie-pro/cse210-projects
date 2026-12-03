@@ -1,0 +1,35 @@
+{
+  "Score": 700,
+  "Goals": [
+    {
+      "Type": "Simple",
+      "Name": "Playing basketball",
+      "Description": "Going to the bastball court to improve my jumper",
+      "Points": 100,
+      "IsComplete": true,
+      "CompletedCount": 0,
+      "TargetCount": 0,
+      "BonusPoints": 0
+    },
+    {
+      "Type": "Eternal",
+      "Name": "Prepare for Mission",
+      "Description": "Studying the scriptures daily especially the book of Mormon",
+      "Points": 200,
+      "IsComplete": false,
+      "CompletedCount": 0,
+      "TargetCount": 0,
+      "BonusPoints": 0
+    },
+    {
+      "Type": "Checklist",
+      "Name": "Finish my Programming project",
+      "Description": "Program an eternal quest program to help people with their goals",
+      "Points": 300,
+      "IsComplete": false,
+      "CompletedCount": 1,
+      "TargetCount": 1,
+      "BonusPoints": 300
+    }
+  ]
+}

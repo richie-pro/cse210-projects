@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 class SimpleGoal : Goal
 {
@@ -36,15 +37,8 @@ class SimpleGoal : Goal
         return $"{status} {Name} ({Description})";
     }
 
-    internal override GoalSaveData ToSaveData()
+    public override string GetStringRepresentation()
     {
-        return new GoalSaveData
-        {
-            Type = "Simple",
-            Name = Name,
-            Description = Description,
-            Points = Points,
-            IsComplete = _isComplete
-        };
+        return $"{nameof(SimpleGoal)}|{EscapeField(Name)}|{EscapeField(Description)}|{Points.ToString(CultureInfo.InvariantCulture)}|{_isComplete}";
     }
 }

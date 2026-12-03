@@ -35,5 +35,14 @@ abstract class Goal
     public abstract bool IsComplete { get; }
     public abstract bool TryRecordEvent(out int pointsEarned);
     public abstract string GetDisplayText();
-    internal abstract GoalSaveData ToSaveData();
+    public abstract string GetStringRepresentation();
+
+    protected static string EscapeField(string value)
+    {
+        return value
+            .Replace("\\", "\\\\")
+            .Replace("|", "\\|")
+            .Replace("\r", "\\r")
+            .Replace("\n", "\\n");
+    }
 }
