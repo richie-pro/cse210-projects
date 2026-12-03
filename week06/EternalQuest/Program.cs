@@ -2,6 +2,9 @@ using System;
 using System.IO;
 using System.Text.Json;
 
+// Extra gamification: the menu displays a rank based on the user's score.
+// Ranks advance at 500, 1,500, 3,000, and 5,000 points to celebrate progress
+// without changing how goals award points.
 class Program
 {
     private const string DefaultSavePath = "goals.json";
@@ -15,6 +18,7 @@ class Program
         {
             Console.WriteLine();
             Console.WriteLine($"You have {manager.Score} points.");
+            Console.WriteLine($"Quest rank: {GetQuestRank(manager.Score)}");
             Console.WriteLine("Menu Options:");
             Console.WriteLine("  1. Create New Goal");
             Console.WriteLine("  2. List Goals");
@@ -49,6 +53,31 @@ class Program
                     break;
             }
         }
+    }
+
+    private static string GetQuestRank(int score)
+    {
+        if (score >= 5000)
+        {
+            return "Eternal Champion";
+        }
+
+        if (score >= 3000)
+        {
+            return "Steadfast Guardian";
+        }
+
+        if (score >= 1500)
+        {
+            return "Quest Pathfinder";
+        }
+
+        if (score >= 500)
+        {
+            return "Hopeful Seeker";
+        }
+
+        return "New Adventurer";
     }
 
     private static void CreateGoal(GoalManager manager)
